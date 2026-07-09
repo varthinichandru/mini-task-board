@@ -1,0 +1,101 @@
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f4f4f4;
+}
+
+.container{
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+}
+
+.board{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.column{
+    width:32%;
+    background:white;
+    min-height:500px;
+    border-radius:10px;
+    padding:15px;
+    box-shadow:0 0 10px lightgray;
+}
+
+.column h2{
+    text-align:center;
+}
+
+.task-form{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.task-form input,
+.task-form textarea{
+    padding:10px;
+    font-size:16px;
+    border:1px solid gray;
+    border-radius:5px;
+}
+
+.task-form button{
+    padding:10px;
+    background:#1976d2;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.task-form button:hover{
+    background:#125ea7;
+}
+
+@media (max-width: 768px) {
+
+  .board {
+    flex-direction: column;
+  }
+
+  .column {
+    width: 100%;
+  }
+
+  .task-form input,
+  .task-form textarea,
+  .task-form button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+}
+
+.task-card{
+    cursor: move;
+    transition: 0.3s;
+}
+
+.task-card:hover{
+    transform: scale(1.02);
+}
+
+.cdk-drag-preview{
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    border-radius:8px;
+}
+
+.cdk-drag-placeholder{
+    opacity:0.3;
+}
+
+.cdk-drop-list-dragging .task-card:not(.cdk-drag-placeholder){
+    transition:transform 250ms;
+}

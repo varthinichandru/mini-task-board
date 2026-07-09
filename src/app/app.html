@@ -1,0 +1,96 @@
+<div class="container">
+
+  <h1>Mini Task Board</h1>
+
+  <div class="task-form">
+
+    <input
+    type="text"
+    placeholder="Enter Task Title"
+    [(ngModel)]="taskTitle">
+
+    <textarea
+    placeholder="Enter Task Description"
+    [(ngModel)]="taskDescription">
+    </textarea>
+
+ <button (click)="addTask()">
+  Add Task
+</button>
+
+</div>
+
+  <div class="board">
+
+    <div class="column"
+     cdkDropList
+     #todoList="cdkDropList"
+     [cdkDropListData]="todoTasks"
+     [cdkDropListConnectedTo]="[progressList, doneList]"
+     (cdkDropListDropped)="drop($event)">
+      <h2>TODO</h2>
+      <div class="task-card"
+      *ngFor="let task of todoTasks; let i = index"
+      cdkDrag>
+
+        <h3>{{task.title}}</h3>
+
+        <p>{{task.description}}</p>
+
+        <button (click)="editTask(i)">
+          Edit
+        </button>
+
+        <button (click)="moveToProgress(i)">
+          Move
+        </button>
+
+        <button (click)="deleteTask(i)">
+           Delete
+        </button>
+
+      </div>
+    </div>
+
+    <div class="column"
+     cdkDropList
+     #progressList="cdkDropList"
+     [cdkDropListData]="inProgressTasks"
+     [cdkDropListConnectedTo]="[todoList, doneList]"
+     (cdkDropListDropped)="drop($event)">
+      <h2>IN PROGRESS</h2>
+      <div class="task-card"
+     *ngFor="let task of inProgressTasks; let i = index"
+     cdkDrag>
+
+        <h3>{{task.title}}</h3>
+
+        <p>{{task.description}}</p>
+
+        <button (click)="moveToDone(i)">
+          Done
+        </button>
+      </div>
+    </div>
+
+    <div class="column"
+     cdkDropList
+     #doneList="cdkDropList"
+     [cdkDropListData]="doneTasks"
+     [cdkDropListConnectedTo]="[todoList, progressList]"
+     (cdkDropListDropped)="drop($event)">
+      <h2>DONE</h2>
+      <div class="task-card"
+     *ngFor="let task of doneTasks"
+     cdkDrag>
+
+        <h3>{{task.title}}</h3>
+
+        <p>{{task.description}}</p>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
